@@ -1,9 +1,9 @@
 const projects = [
   {
     id: 'floor',
-    title: 'Floor Plan Studio',
-    lane: 'Constraint solving · CAD',
-    summary: 'Generate a dimensioned layout from a small office brief, then check how a revision changes the plan.',
+    title: 'Constraint Optimization for Floor Plans',
+    lane: 'Optimization · Floor Plan Studio',
+    summary: 'Turn an office brief into layout constraints and check the solver’s output with independent geometry validation.',
     measure: '24.13 m² revised meeting room',
     kind: 'Recorded solver example',
     intro: 'Compare a baseline, a larger meeting room, and a brief that the solver rejects. Inspect rooms and download either feasible plan.',
@@ -15,9 +15,9 @@ const projects = [
   },
   {
     id: 'search',
-    title: 'Advanced Information Retrieval',
-    lane: 'Search · Ranking evaluation',
-    summary: 'Compare lexical, dense, and hybrid retrieval in a pipeline with corpus-level relevance judgments.',
+    title: 'Hybrid Search & Retrieval Evaluation',
+    lane: 'Applied AI · Information retrieval',
+    summary: 'Build lexical, dense, and hybrid rankings, then compare them on held-out queries with relevance judgments.',
     measure: '0.7228 hybrid nDCG@10 on SciFact',
     kind: 'Live keyword ranking',
     intro: 'Type a query or pick a suggestion. BM25 ranks eight sample notes in your browser and shows which query terms contribute.',
@@ -30,10 +30,10 @@ const projects = [
   },
   {
     id: 'vision',
-    title: 'VisionGuard Safety AI',
-    lane: 'Computer vision · Event rules',
-    summary: 'Turn tracked detections into time-based alerts and keep the evidence behind each alert.',
-    measure: '216 observations in the recorded CPU benchmark',
+    title: 'Computer Vision for PPE Monitoring',
+    lane: 'Computer vision · VisionGuard Safety AI',
+    summary: 'Track detections over time and store the evidence behind a PPE alert for later review.',
+    measure: '216 CPU timing observations across 24 clip frames',
     kind: 'Synthetic event replay',
     intro: 'Step through a six-second fixture and inspect the recorded event emitted by the helmet rule.',
     finding: 'The fixture verifies the rule and its event record using synthetic detections. The repository documents its CPU benchmark separately. Field accuracy requires labeled footage and independent validation.',
@@ -45,9 +45,9 @@ const projects = [
   },
   {
     id: 'agents',
-    title: 'Data Investigation Agents',
-    lane: 'Data quality · Traceable analysis',
-    summary: 'Check supplied data against an investigation question and surface the evidence and limits behind the answer.',
+    title: 'Local AI Agents for Data Investigation',
+    lane: 'Agentic AI · Data verification',
+    summary: 'Use a local language model to investigate CSV data, with independent Python checks for totals and coverage.',
     measure: 'Three reproducible synthetic scenarios',
     kind: 'Live data checks',
     intro: 'Switch fixtures and toggle duplicate handling. Coverage, transaction counts, and totals are recalculated in the browser.',
@@ -60,9 +60,9 @@ const projects = [
   },
   {
     id: 'credit',
-    title: 'Credit Risk MLOps',
-    lane: 'MLOps · Fairness evaluation',
-    summary: 'Train and monitor a model with a documented release gate that checks gaps between groups.',
+    title: 'Fairness-Gated MLOps for Credit Risk',
+    lane: 'MLOps · Model validation',
+    summary: 'Build a reproducible training and monitoring pipeline with a release gate based on held-out fairness metrics.',
     measure: '0.1688 equalized-odds gap blocked release',
     kind: 'Fairness threshold explorer',
     intro: 'Explore the held-out group metrics and adjust a hypothetical cutoff to see how the selected gap compares.',
@@ -75,9 +75,9 @@ const projects = [
   },
   {
     id: 'mhealth',
-    title: 'MHEALTH Activity Benchmark',
-    lane: 'Time series · Grouped validation',
-    summary: 'Evaluate four activity-recognition models and a model-selection policy with a whole person held out in each fold.',
+    title: 'Time-Series ML for Activity Recognition',
+    lane: 'Model evaluation · MHEALTH benchmark',
+    summary: 'Compare four wearable-sensor classifiers and a selection policy with a whole person held out in each fold.',
     measure: '0.9577 mean macro F1 for logistic regression',
     kind: 'Held-out benchmark explorer',
     intro: 'Choose a held-out participant and a model. Compare macro F1 and accuracy across models, and inspect the aggregate result.',
@@ -89,6 +89,7 @@ const projects = [
     load: async () => (await import('./benchmark-demos.js')).mountMhealth,
   },
 ];
+const projectOrder = ['agents', 'search', 'credit', 'vision', 'mhealth', 'floor'];
 
 function element(tag, content, className) {
   const node = document.createElement(tag);
@@ -136,10 +137,14 @@ function projectCard(project) {
   const actions = element('div', '', 'card-actions');
   const demoLink = link('Try demo', `#demo-${project.id}`, 'primary');
   demoLink.setAttribute('aria-label', `Try demo for ${project.title}`);
+  const [evidenceTitle, evidencePath] = project.evidence[0];
+  const evidenceLink = link('Evidence', github(project, 'blob', evidencePath));
+  evidenceLink.setAttribute('aria-label', `${evidenceTitle} for ${project.title}`);
   const sourceLink = link('Source code', github(project, 'tree'));
   sourceLink.setAttribute('aria-label', `Source code for ${project.title}`);
-  actions.append(demoLink, sourceLink);
-  body.append(element('p', project.lane, 'card-lane'), element('h3', project.title), element('p', project.summary), metric, actions);
+  actions.append(demoLink, evidenceLink, sourceLink);
+  const scope = element('p', project.kind, 'card-scope');
+  body.append(element('p', project.lane, 'card-lane'), element('h3', project.title), element('p', project.summary), metric, scope, actions);
   card.append(art, body);
   return card;
 }
@@ -159,7 +164,7 @@ let previousHash = '';
 let trigger;
 let run = 0;
 
-grid.append(...projects.map(projectCard));
+grid.append(...projectOrder.map(id => projectCard(projects.find(project => project.id === id))));
 
 function clearDemo() {
   run += 1;
