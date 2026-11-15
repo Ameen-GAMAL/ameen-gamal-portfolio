@@ -1,0 +1,48 @@
+{
+  "sourceCommit": "8a985eccf1c9135c91851c9842b0e7beda2cbbe4",
+  "recordedLimit": 0.1,
+  "recordedStatus": "failed",
+  "testRows": 300,
+  "rows": [
+    {
+      "group": "Sex",
+      "metric": "Demographic parity",
+      "point": 0.05725288831835684,
+      "interval": [
+        0.002824133504492954,
+        0.1586649550706034
+      ],
+      "supported": true
+    },
+    {
+      "group": "Sex",
+      "metric": "Equalized odds",
+      "point": 0.1687914329423763,
+      "interval": [
+        0.047164246823956396,
+        0.3605303416624171
+      ],
+      "supported": true
+    },
+    {
+      "group": "Age group",
+      "metric": "Demographic parity",
+      "point": 0.09168925022583563,
+      "interval": [
+        0.00495709123757907,
+        0.23170731707317072
+      ],
+      "supported": true
+    },
+    {
+      "group": "Age group",
+      "metric": "Equalized odds",
+      "point": 0.07620320855614982,
+      "interval": [
+        0.02857142857142858,
+        0.29915274064171105
+      ],
+      "supported": true
+    }
+  ]
+}

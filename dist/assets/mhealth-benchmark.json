@@ -1,0 +1,92 @@
+{
+  "sourceCommit": "f193f1f583e2347c048f97718077d84fc3805dfb",
+  "modelSummaries": {
+    "KNN": {
+      "mean": 0.9031413022320735,
+      "interval": [
+        0.850614478649242,
+        0.9456234159162198
+      ]
+    },
+    "Logistic Regression": {
+      "mean": 0.9577207543892976,
+      "interval": [
+        0.9302020040476049,
+        0.9817938296737552
+      ]
+    },
+    "Selected pipeline": {
+      "mean": 0.9577207543892976,
+      "interval": [
+        0.9302020040476049,
+        0.9817938296737552
+      ]
+    },
+    "Naive Bayes": {
+      "mean": 0.9284677860347657,
+      "interval": [
+        0.8900198388723155,
+        0.963634919584128
+      ]
+    },
+    "Neural Network": {
+      "mean": 0.9448766216124502,
+      "interval": [
+        0.9177155205157638,
+        0.9702801662457415
+      ]
+    }
+  },
+  "folds": [
+    {"subject":1,"model":"KNN","selected":"","features":"full","testWindows":535,"accuracy":0.9252336448598131,"f1":0.9245586173152103},
+    {"subject":1,"model":"Logistic Regression","selected":"","features":"full","testWindows":535,"accuracy":0.9121495327102803,"f1":0.8949940462446064},
+    {"subject":1,"model":"Selected pipeline","selected":"Logistic Regression","features":"full","testWindows":535,"accuracy":0.9121495327102803,"f1":0.8949940462446064},
+    {"subject":1,"model":"Naive Bayes","selected":"","features":"basic","testWindows":535,"accuracy":0.8878504672897196,"f1":0.8819473982186072},
+    {"subject":1,"model":"Neural Network","selected":"","features":"full","testWindows":535,"accuracy":0.9327102803738317,"f1":0.9236540569043367},
+    {"subject":2,"model":"KNN","selected":"","features":"full","testWindows":542,"accuracy":0.9206642066420664,"f1":0.8826233817813134},
+    {"subject":2,"model":"Logistic Regression","selected":"","features":"full","testWindows":542,"accuracy":0.9354243542435424,"f1":0.9159089186381513},
+    {"subject":2,"model":"Selected pipeline","selected":"Logistic Regression","features":"full","testWindows":542,"accuracy":0.9354243542435424,"f1":0.9159089186381513},
+    {"subject":2,"model":"Naive Bayes","selected":"","features":"full","testWindows":542,"accuracy":0.8892988929889298,"f1":0.8585472067614925},
+    {"subject":2,"model":"Neural Network","selected":"","features":"full","testWindows":542,"accuracy":0.9206642066420664,"f1":0.8894864226682407},
+    {"subject":3,"model":"KNN","selected":"","features":"full","testWindows":538,"accuracy":0.9275092936802974,"f1":0.9177002003361255},
+    {"subject":3,"model":"Logistic Regression","selected":"","features":"full","testWindows":538,"accuracy":0.9925650557620818,"f1":0.992902177334992},
+    {"subject":3,"model":"Selected pipeline","selected":"Logistic Regression","features":"full","testWindows":538,"accuracy":0.9925650557620818,"f1":0.992902177334992},
+    {"subject":3,"model":"Naive Bayes","selected":"","features":"full","testWindows":538,"accuracy":0.9907063197026023,"f1":0.9912322563916538},
+    {"subject":3,"model":"Neural Network","selected":"","features":"full","testWindows":538,"accuracy":0.9721189591078067,"f1":0.9727093252816167},
+    {"subject":4,"model":"KNN","selected":"","features":"full","testWindows":537,"accuracy":0.9329608938547486,"f1":0.926181902299839},
+    {"subject":4,"model":"Logistic Regression","selected":"","features":"full","testWindows":537,"accuracy":0.9515828677839852,"f1":0.9500816993464052},
+    {"subject":4,"model":"Selected pipeline","selected":"Logistic Regression","features":"full","testWindows":537,"accuracy":0.9515828677839852,"f1":0.9500816993464052},
+    {"subject":4,"model":"Naive Bayes","selected":"","features":"full","testWindows":537,"accuracy":0.9199255121042831,"f1":0.9066782439056502},
+    {"subject":4,"model":"Neural Network","selected":"","features":"full","testWindows":537,"accuracy":0.9608938547486033,"f1":0.960810005955926},
+    {"subject":5,"model":"KNN","selected":"","features":"full","testWindows":517,"accuracy":0.90715667311412,"f1":0.8785791218287065},
+    {"subject":5,"model":"Logistic Regression","selected":"","features":"full","testWindows":517,"accuracy":0.9961315280464217,"f1":0.996353358408515},
+    {"subject":5,"model":"Selected pipeline","selected":"Logistic Regression","features":"full","testWindows":517,"accuracy":0.9961315280464217,"f1":0.996353358408515},
+    {"subject":5,"model":"Naive Bayes","selected":"","features":"full","testWindows":517,"accuracy":0.9400386847195358,"f1":0.9351304052510409},
+    {"subject":5,"model":"Neural Network","selected":"","features":"full","testWindows":517,"accuracy":0.9980657640232108,"f1":0.9982267496698736},
+    {"subject":6,"model":"KNN","selected":"","features":"full","testWindows":489,"accuracy":0.8179959100204499,"f1":0.8405021015267103},
+    {"subject":6,"model":"Logistic Regression","selected":"","features":"full","testWindows":489,"accuracy":0.9038854805725971,"f1":0.8888888888888888},
+    {"subject":6,"model":"Selected pipeline","selected":"Logistic Regression","features":"full","testWindows":489,"accuracy":0.9038854805725971,"f1":0.8888888888888888},
+    {"subject":6,"model":"Naive Bayes","selected":"","features":"full","testWindows":489,"accuracy":0.8977505112474438,"f1":0.8988488383952197},
+    {"subject":6,"model":"Neural Network","selected":"","features":"full","testWindows":489,"accuracy":0.9038854805725971,"f1":0.8888888888888888},
+    {"subject":7,"model":"KNN","selected":"","features":"full","testWindows":517,"accuracy":0.9961315280464217,"f1":0.9945618588555186},
+    {"subject":7,"model":"Logistic Regression","selected":"","features":"full","testWindows":517,"accuracy":1,"f1":1},
+    {"subject":7,"model":"Selected pipeline","selected":"Logistic Regression","features":"full","testWindows":517,"accuracy":1,"f1":1},
+    {"subject":7,"model":"Naive Bayes","selected":"","features":"full","testWindows":517,"accuracy":0.988394584139265,"f1":0.9885465441654228},
+    {"subject":7,"model":"Neural Network","selected":"","features":"full","testWindows":517,"accuracy":0.9090909090909091,"f1":0.8888888888888888},
+    {"subject":8,"model":"KNN","selected":"","features":"full","testWindows":505,"accuracy":0.7564356435643564,"f1":0.723681611142558},
+    {"subject":8,"model":"Logistic Regression","selected":"","features":"full","testWindows":505,"accuracy":0.9386138613861386,"f1":0.9398517053615452},
+    {"subject":8,"model":"Selected pipeline","selected":"Logistic Regression","features":"full","testWindows":505,"accuracy":0.9386138613861386,"f1":0.9398517053615452},
+    {"subject":8,"model":"Naive Bayes","selected":"","features":"full","testWindows":505,"accuracy":0.8376237623762376,"f1":0.8237469672585688},
+    {"subject":8,"model":"Neural Network","selected":"","features":"full","testWindows":505,"accuracy":0.9326732673267327,"f1":0.9332069421146524},
+    {"subject":9,"model":"KNN","selected":"","features":"full","testWindows":522,"accuracy":0.9789272030651341,"f1":0.9430242272347535},
+    {"subject":9,"model":"Logistic Regression","selected":"","features":"full","testWindows":522,"accuracy":1,"f1":1},
+    {"subject":9,"model":"Selected pipeline","selected":"Logistic Regression","features":"full","testWindows":522,"accuracy":1,"f1":1},
+    {"subject":9,"model":"Naive Bayes","selected":"","features":"full","testWindows":522,"accuracy":1,"f1":1},
+    {"subject":9,"model":"Neural Network","selected":"","features":"full","testWindows":522,"accuracy":1,"f1":1},
+    {"subject":10,"model":"KNN","selected":"","features":"full","testWindows":511,"accuracy":1,"f1":1},
+    {"subject":10,"model":"Logistic Regression","selected":"","features":"full","testWindows":511,"accuracy":0.9980430528375733,"f1":0.9982267496698736},
+    {"subject":10,"model":"Selected pipeline","selected":"Logistic Regression","features":"full","testWindows":511,"accuracy":0.9980430528375733,"f1":0.9982267496698736},
+    {"subject":10,"model":"Naive Bayes","selected":"","features":"full","testWindows":511,"accuracy":1,"f1":1},
+    {"subject":10,"model":"Neural Network","selected":"","features":"full","testWindows":511,"accuracy":0.9921722113502935,"f1":0.9928949357520787}
+  ]
+}

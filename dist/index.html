@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ameen Gamal's portfolio of applied AI and software engineering. Six projects with reproducible evidence and interactive examples.">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>Ameen Gamal · Applied AI &amp; Software</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="vision-floor.css">
+  <link rel="stylesheet" href="benchmark-demos.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="#top" aria-label="Ameen Gamal home"><span class="brand-mark" aria-hidden="true">AG</span><span>Ameen Gamal</span></a>
+      <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a></nav>
+      <a class="nav-github" href="https://github.com/Ameen-GAMAL">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="top" class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="indicator"></span> Applied AI &amp; software engineering</p>
+        <h1 id="hero-title">AI projects you<br class="hero-break"> can <em>try.</em></h1>
+        <p class="hero-intro">I’m Ameen Gamal. I build search systems, ML pipelines, and tools that make their results easier to inspect.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#demo-search">Try keyword search <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <div class="figure-top"><span><i></i> Floor Plan Studio</span><span>Browser capture</span></div>
+        <a class="figure-image" href="#demo-floor" aria-label="Explore the Floor Plan Studio example">
+          <img src="assets/studio-hero.jpg" alt="Floor Plan Studio showing a checked revision and a 24.13 square metre meeting room" width="1600" height="900" fetchpriority="high">
+        </a>
+        <figcaption><span>Revised meeting room <strong>24.13 m²</strong></span><a href="#demo-floor">Try the example <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+    </section>
+
+    <section class="work container" id="projects" aria-labelledby="projects-title">
+      <div class="section-head"><div><p class="eyebrow">Portfolio</p><h2 id="projects-title">Selected projects</h2></div><p>Open a demo to explore a focused example. The full implementations and evidence are linked on each project.</p></div>
+      <div class="project-grid" id="project-grid"></div>
+      <noscript><p>JavaScript runs the project demos. Browse the full source on <a href="https://github.com/Ameen-GAMAL">GitHub</a>.</p></noscript>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div><p class="eyebrow">About</p><h2 id="about-title">Ameen Gamal</h2></div>
+        <div><p>I’m interested in how models get evaluated, how their failures surface, and how someone else can reproduce the result.</p>
+          <ul class="about-tags"><li>Search &amp; ranking</li><li>ML evaluation</li><li>Computer vision</li><li>Local-first tools</li></ul>
+          <a class="text-link" href="https://github.com/Ameen-GAMAL">Find me on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer container"><p>Ameen Gamal</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-head">
+        <div><p class="eyebrow" id="dialog-kind"></p><h2 id="dialog-title"></h2></div>
+        <button id="close-demo" type="button" aria-label="Close project demo" autofocus>×</button>
+      </header>
+      <div class="dialog-body">
+        <p class="dialog-intro" id="dialog-intro"></p>
+        <div class="demo-host" id="demo-host"></div>
+        <aside class="case-note" id="case-note"></aside>
+        <div class="dialog-links" id="dialog-links"></div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
