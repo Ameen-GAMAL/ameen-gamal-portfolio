@@ -1,5 +1,7 @@
 # Ameen Gamal Mohamed · Applied AI Engineer
 
+[View the live portfolio](https://ameen-gamal-portfolio.pages.dev/)
+
 The site serves six interactive project examples from `dist/`. It uses HTML, CSS, JavaScript, and checked-in evidence fixtures. There is no build step.
 
 With Python installed, run the following from the extracted folder and open [localhost:8080](http://localhost:8080).
