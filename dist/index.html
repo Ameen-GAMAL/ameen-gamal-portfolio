@@ -9,19 +9,33 @@
   <meta property="og:description" content="AI engineering portfolio with a downloadable CV, six interactive demos, and linked technical evidence.">
   <meta name="theme-color" content="#f5f4ee">
   <title>Ameen Gamal Mohamed · Applied AI Engineer</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="vision-floor.css">
-  <link rel="stylesheet" href="benchmark-demos.css">
-  <script type="module" src="main.js"></script>
+  <script>
+    (function () {
+      var theme = 'light';
+      try { theme = localStorage.getItem('ag-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+      document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-CsDQD1Y_.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-lPOjR3kH.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container nav-row">
       <a class="brand" href="#top" aria-label="Ameen Gamal Mohamed home"><span class="brand-mark" aria-hidden="true">AG</span><span>Ameen Gamal Mohamed</span></a>
-      <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">Background</a></nav>
-      <a class="nav-cv" href="assets/ameen-gamal-mohamed-cv.pdf">View CV <span aria-hidden="true">↗</span></a>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#projects">Projects</a><a href="#method">Method</a><a href="#skills">Skills</a><a href="#about">Background</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-tools">
+        <button id="theme-toggle" class="tool-btn" type="button" aria-pressed="false" aria-label="Dark mode"><span class="theme-dot" aria-hidden="true"></span><span class="theme-label">Dark</span></button>
+        <a class="nav-cv" href="/assets/ameen-gamal-mohamed-cv.pdf">View CV <span aria-hidden="true">↗</span></a>
+        <button id="menu-toggle" class="tool-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-lines" aria-hidden="true"></span><span>Menu</span></button>
+      </div>
     </div>
   </header>
   <main id="main">
@@ -31,10 +45,15 @@
         <h1 id="hero-title">Applied AI <em>Engineer</em></h1>
         <p class="hero-intro">I’m Ameen Gamal Mohamed. I build local AI agents, search systems, and machine learning pipelines with reproducible evaluation and clear release checks.</p>
         <div class="hero-actions">
-          <a class="primary" href="assets/ameen-gamal-mohamed-cv.pdf" download="Ameen_Gamal_Mohamed_CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
+          <a class="primary" href="/assets/ameen-gamal-mohamed-cv.pdf" download="Ameen_Gamal_Mohamed_CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="https://www.linkedin.com/in/ameen-mohamed-33b3b3252/">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
+        <ul class="hero-facts" aria-label="Portfolio at a glance">
+          <li><strong>6</strong><span>interactive demos</span></li>
+          <li><strong>6</strong><span>repositories pinned to commits</span></li>
+          <li><strong>1</strong><span>IEEE co-authored paper</span></li>
+        </ul>
       </div>
       <aside class="hero-evidence" aria-labelledby="retrieval-feature">
         <p class="eyebrow">SciFact · 300 held-out queries</p>
@@ -52,7 +71,20 @@
     </section>
 
     <section class="work container" id="projects" aria-labelledby="projects-title">
-      <div class="section-head"><div><h2 id="projects-title">Selected AI &amp; ML projects</h2></div><p>Explore the demos, review the measured results, and open the code behind each project.</p></div>
+      <div class="section-head"><div><p class="eyebrow">01 · Work</p><h2 id="projects-title">Selected AI &amp; ML projects</h2></div><p>Explore the demos, review the measured results, and open the code behind each project.</p></div>
+      <div class="legend" aria-label="Demo labels">
+        <span><i class="dot-live" aria-hidden="true"></i><b>Computed in browser</b> recalculates as you interact.</span>
+        <span><i class="dot-recorded" aria-hidden="true"></i><b>Recorded fixture</b> replays output saved from the repository.</span>
+      </div>
+      <div class="filters" id="project-filters" role="group" aria-label="Filter projects by category">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="ai" aria-pressed="false">Agents &amp; retrieval</button>
+        <button type="button" data-filter="mlops" aria-pressed="false">MLOps</button>
+        <button type="button" data-filter="evaluation" aria-pressed="false">Model evaluation</button>
+        <button type="button" data-filter="vision" aria-pressed="false">Computer vision</button>
+        <button type="button" data-filter="optimization" aria-pressed="false">Optimization</button>
+        <p id="filter-status" class="filter-status" role="status" aria-live="polite"></p>
+      </div>
       <div class="project-grid" id="project-grid"></div>
       <noscript>
         <p>Enable JavaScript for interactive demos. The project source is available on GitHub.</p>
@@ -67,11 +99,42 @@
       </noscript>
     </section>
 
+    <section class="method" id="method" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-head"><div><p class="eyebrow">02 · Method</p><h2 id="method-title">How each project is checked</h2></div><p>The same habits run through every repository below.</p></div>
+        <ol class="method-steps">
+          <li class="reveal"><span>A</span><h3>Hold data out</h3><p>Results are reported on held-out queries, held-out groups, or a whole participant left out of each fold.</p></li>
+          <li class="reveal"><span>B</span><h3>Check the model independently</h3><p>Agent totals are recomputed in Python. Solver plans pass separate geometry validation.</p></li>
+          <li class="reveal"><span>C</span><h3>Gate the release</h3><p>A credit model stayed blocked when its fairness gap exceeded the configured limit.</p></li>
+          <li class="reveal"><span>D</span><h3>Label what is live</h3><p>Every demo states whether it computes in your browser or replays a recorded fixture, and links the exact commit.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="skills container" id="skills" aria-labelledby="skills-title">
+      <div class="section-head"><div><p class="eyebrow">03 · Skills</p><h2 id="skills-title">Skills, shown in the work</h2></div><p>Each group points to the project where it is used.</p></div>
+      <div class="skill-groups">
+        <article class="skill-group reveal"><h3>Agents &amp; LLM systems</h3><ul><li>Local language models with Ollama</li><li>Tool-call and budget records</li><li>Deterministic verification of model claims</li></ul><a href="#demo-agents">See: Data investigation agents <span aria-hidden="true">↗</span></a></article>
+        <article class="skill-group reveal"><h3>Search &amp; retrieval</h3><ul><li>BM25 lexical ranking</li><li>Dense and hybrid retrieval</li><li>nDCG@10 with relevance judgments</li></ul><a href="#demo-search">See: Hybrid search <span aria-hidden="true">↗</span></a></article>
+        <article class="skill-group reveal"><h3>MLOps &amp; responsible ML</h3><ul><li>Reproducible training and monitoring pipelines</li><li>Fairness metrics and release gates</li><li>Docker containerization; Kubernetes concepts</li></ul><a href="#demo-credit">See: Fairness-gated MLOps <span aria-hidden="true">↗</span></a></article>
+        <article class="skill-group reveal"><h3>Model evaluation</h3><ul><li>Leave-one-subject-out cross-validation</li><li>Subject-bootstrap confidence intervals</li><li>Model selection policies</li></ul><a href="#demo-mhealth">See: Activity recognition <span aria-hidden="true">↗</span></a></article>
+        <article class="skill-group reveal"><h3>Computer vision &amp; deep learning</h3><ul><li>Detection tracking and event rules</li><li>CPU timing benchmarks</li><li>Deep learning optimization research</li></ul><a href="#demo-vision">See: PPE monitoring <span aria-hidden="true">↗</span></a></article>
+        <article class="skill-group reveal"><h3>Optimization &amp; engineering</h3><ul><li>Constraint-based layout solving</li><li>Independent geometry validation</li><li>Python, browser JavaScript demos</li></ul><a href="#demo-floor">See: Floor plan studio <span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+
     <section class="about" id="about" aria-labelledby="about-title">
-      <div class="container about-grid">
+      <div class="container about-layout">
+        <figure class="about-portrait">
+          <img src="/assets/ameen-gamal-portrait.webp" alt="Ameen Gamal Mohamed smiling and holding his certificate on campus" width="600" height="750" loading="lazy" decoding="async">
+          <figcaption><strong>Ameen Gamal Mohamed</strong><span>Applied AI Engineer</span></figcaption>
+        </figure>
+        <div class="about-grid">
         <div>
-          <h2 id="about-title">Background</h2>
+          <p class="eyebrow">04 · Background</p>
+          <h2 id="about-title">About me</h2>
           <p>I’m interested in AI Engineer and Machine Learning Engineer roles that involve building and evaluating applied systems.</p>
+          <p>My projects range from local agents and hybrid search to fairness-gated MLOps, computer vision, and constraint optimization. In each, I try to make the measurement as visible as the model: held-out evaluation, independent checks, and links to the commit that produced each number.</p>
           <div class="about-links">
             <a class="text-link" href="https://www.linkedin.com/in/ameen-mohamed-33b3b3252/">Contact on LinkedIn <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="https://github.com/Ameen-GAMAL">GitHub <span aria-hidden="true">↗</span></a>
@@ -80,9 +143,31 @@
         <dl class="background-list">
           <div><dt>Education</dt><dd>B.Sc. in Computational Science &amp; Artificial Intelligence, Zewail City of Science and Technology.</dd></div>
           <div><dt>Cloud experience</dt><dd>Cloud Services intern at Orange Business. Containerized an application with Docker and studied Kubernetes deployment concepts.</dd></div>
-          <div><dt>Research</dt><dd>Co-authored a study on deep learning optimization for diabetic retinopathy classification. <a href="https://ieeexplore.ieee.org/abstract/document/11582634">Read on IEEE Xplore <span aria-hidden="true">↗</span></a></dd></div>
+          <div><dt>Research</dt><dd>Co-authored an IEEE conference paper on nature-inspired optimization and explainability for deep learning-based melanoma detection. <a href="https://doi.org/10.1109/IICC69623.2026.11582634">Read on IEEE Xplore <span aria-hidden="true">↗</span></a></dd></div>
+          <div><dt>Location</dt><dd>Based in Kuwait.</dd></div>
         </dl>
+        </div>
       </div>
+    </section>
+
+    <section class="contact container" id="contact" aria-labelledby="contact-title">
+      <div>
+        <p class="eyebrow">05 · Contact</p>
+        <h2 id="contact-title">Let’s talk about the work.</h2>
+        <p>Email or a LinkedIn message both reach me directly. The CV has full details; the code is on GitHub.</p>
+        <div class="email-row">
+          <a class="primary" href="mailto:gameen657@gmail.com">gameen657@gmail.com</a>
+          <button id="copy-email" class="tool-btn" type="button" data-email="gameen657@gmail.com">Copy email</button>
+          <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <ul class="contact-list">
+        <li><a href="mailto:gameen657@gmail.com"><small>Email</small><strong>gameen657@gmail.com</strong><span aria-hidden="true">→</span></a></li>
+        <li><a href="https://www.linkedin.com/in/ameen-mohamed-33b3b3252/"><small>Message</small><strong>LinkedIn</strong><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/Ameen-GAMAL"><small>Code</small><strong>GitHub · Ameen-GAMAL</strong><span aria-hidden="true">↗</span></a></li>
+        <li><a href="/assets/ameen-gamal-mohamed-cv.pdf" download="Ameen_Gamal_Mohamed_CV.pdf"><small>PDF</small><strong>Download CV</strong><span aria-hidden="true">↓</span></a></li>
+        <li><a href="https://doi.org/10.1109/IICC69623.2026.11582634"><small>Research</small><strong>IEEE Xplore paper</strong><span aria-hidden="true">↗</span></a></li>
+      </ul>
     </section>
   </main>
   <footer class="site-footer container"><p>Ameen Gamal Mohamed</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
